@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sildo| Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- BASIC SETTINGS --- */
+        :root {
+            --primary-red: #ff4d4d;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --white: #ffffff;
+          
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        #menu-check {
+            display: none;
+        }
+
+        .burger-icon {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- SECTION COMMONS --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary-red);
+        }
+
+        .hero {
+            height: 100vh;
+            margin-top: -70px; 
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+   
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://png.pngtree.com/background/20250108/original/pngtree-abstract-secure-technology-background-with-lock-and-circuit-image-picture-image_15492692.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3; 
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hello {
+            color: var(--primary-red);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .name {
+            font-size: 60px;
+            margin: 10px 0;
+        }
+
+        .neon {
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary-red), 0 0 20px var(--primary-red);
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.8; }
+            to { opacity: 1; text-shadow: 0 0 20px var(--primary-red), 0 0 40px var(--primary-red); }
+        }
+
+        .description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            background: var(--primary-red);
+            color: white;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            border: 2px solid var(--primary-red);
+        }
+
+        .btn:hover {
+            background: transparent;
+            box-shadow: 0 0 15px var(--primary-red);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .about-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .about-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* --- SKILLS SECTION (5 CARDS) --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-10px);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 150px;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 25px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--primary-red);
+        }
+
+        .contact-link i {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary-red);
+        }
+
+    
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #333;
+            color: var(--gray);
+            font-size: 0.9rem;
+       
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(189, 86, 86, 0.95);
+                flex-direction: column;
+                padding: 30px;
+                display: none;
+                text-align: center;
+            }
+
+            #menu-check:checked ~ .nav-links {
+                display: flex;
+            }
+
+            .name {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">NTC</a>
+        
+        <input type="checkbox" id="menu-check">
+        <label for="menu-check" class="burger-icon">
+            <i class="fas fa-bars"></i>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section (Background Image Hero) -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <p class="hello">WELCOME TO MY WORLD</p>
+            <h1 class="name">I Am <span class="neon">Vhone Sildo</span></h1>
+            <p class="description">
+           Programming is 5% coding and 95% why it doesn't work </p>   
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-content">
+            <div class="about-img">
+                <img src="photo/Photo2.png" alt="profile photo">
+            </div>
+            <div class="about-info">
+                <h3>Coding with Passion</h3>
+                <p>I am Vhone SIldo 2nd year BSIT. If the code is work don't touch it </p>
+                <p>I’m passionate about technology, creativity, and turning ideas into real projects.
+                     I stay curious, keep improving, and try to enjoy the process even when the bug was just a missing semicolon.
+                      After all, “It works on my machine.</p>
+                      <br>
+                      <p><h3>Experience</h3>
+                      Computer shop assistant <br>
+                      Barangay Secretary
+                
+                    </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (5 Items) -->
+    <section id="skills" style="background-color: #0a0a0a;">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+            
+                <h3>Web Dev</h3>
+                <p>Modern HTML, CSS, development.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Drawing</h3>
+                <p>Sketching.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Editing</h3>
+                <p>creating a video edit and photo</p>
+            </div>
+            <div class="skill-card">
+                
+                <h3>life saver</h3>
+                <p>Swimming.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Backend</h3>
+                <p>littile bit database</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+        <div class="contact-container">
+            <div class="contact-details">
+                <h3>Contact Info</h3>
+                <p style="color: var(--gray); margin-bottom: 30px;">Let's build something amazing together.</p>
+                
+                <a href="091234568" class="contact-link">
+                    <i class="fas fa-phone"></i>
+                    <span>091234566</span>
+                </a>
+                <a href="sildovhone@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Sildovhone@gmail.com</span>
+                </a>
+                <a href="https://www.facebook.com/Zaxhia0" target="Fb" class="contact-link">
+                    <i class="fab fa-facebook"></i>
+                    <span>facebook.com/Vhone sildo</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Vhone Sildo Portfolio. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
